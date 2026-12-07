@@ -3,23 +3,66 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Free Worksheet: How Much Life Insurance Do I Need? | Smart Financial Planning LLC</title>
-<meta name="description" content="Find the right life insurance coverage amount for your family in about 10 minutes with this free, plain-English worksheet from a licensed Texas agent.">
+<title>Life Insurance Calculator: How Much Do I Need? | Smart Financial Planning LLC</title>
+<meta name="description" content="Free life insurance needs calculator. Add up what your family would need, subtract what you have, and get your estimated coverage and term length in about 5 minutes.">
 <link rel="stylesheet" href="styles.css?v=20261107">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta property="og:title" content="Free Worksheet: How Much Life Insurance Do I Need?">
-<meta property="og:description" content="Find the right coverage amount for your family in about 10 minutes. Free, plain-English worksheet from a licensed Texas agent.">
+<meta property="og:title" content="Free Calculator: How Much Life Insurance Do I Need?">
+<meta property="og:description" content="Find the right coverage amount for your family in about 5 minutes. Free calculator from a licensed Texas agent.">
 <meta property="og:image" content="https://www.smarterfinancialplan.com/worksheet-cover.jpg">
 <meta property="og:url" content="https://www.smarterfinancialplan.com/life-insurance-worksheet.html">
 <meta property="og:type" content="website">
 <style>
-  /* Page-only styles for the worksheet funnel */
-  .lead-magnet .lm-cover img { width: 100%; max-width: 360px; height: auto; margin: 0 auto; border-radius: 10px; box-shadow: 0 12px 30px rgba(0,0,0,0.35); }
-  .lead-magnet .checklist-card { margin-top: 8px; }
+  /* Page-only styles for the life insurance needs calculator */
+  .calc-section { background: var(--cream); padding: 50px 0 70px; }
+  .calc-layout { display: grid; grid-template-columns: 1.45fr 1fr; gap: 30px; align-items: start; }
+  .calc-card { background: var(--white); border-radius: 14px; padding: 30px; box-shadow: 0 2px 10px rgba(16,36,62,0.06); }
+  .calc-tip { color: var(--text-muted); font-size: 14.5px; margin-bottom: 8px; }
+  .calc-step { display: flex; align-items: center; gap: 12px; font-size: 19px; color: var(--navy); margin: 26px 0 10px; }
+  .calc-step span { width: 30px; height: 30px; border-radius: 50%; background: var(--gold); color: var(--navy); display: inline-flex; align-items: center; justify-content: center; font-size: 15px; flex: 0 0 30px; }
+  .calc-row { display: grid; grid-template-columns: 1fr 210px; gap: 6px 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid #efe8d8; }
+  .calc-row label { font-weight: 600; color: var(--navy); font-size: 15px; }
+  .calc-row label small { display: block; font-weight: 400; color: var(--text-muted); font-size: 13px; margin-top: 2px; }
+  .calc-row input { width: 100%; padding: 10px 12px; border: 1px solid #d8cfbb; border-radius: 6px; font-size: 16px; font-family: inherit; color: var(--text-dark); background: #fff; text-align: right; }
+  .calc-row input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,154,63,0.2); }
+  .money { position: relative; }
+  .money::before { content: "$"; position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 15px; pointer-events: none; }
+  .money input { padding-left: 24px; }
+  .years.wide { max-width: 210px; }
+  .income-pair { display: grid; grid-template-columns: 1fr auto 70px; gap: 8px; align-items: center; }
+  .income-pair .times { color: var(--text-muted); font-weight: 700; }
+  .calc-sub { grid-column: 2; text-align: right; font-size: 13.5px; color: var(--navy); font-weight: 600; }
+  .calc-total { display: flex; justify-content: space-between; align-items: center; background: #efe6d2; border-radius: 8px; padding: 12px 16px; margin-top: 12px; color: var(--navy); font-weight: 700; }
+  .calc-total strong { font-size: 18px; }
+  .calc-side { position: sticky; top: 96px; }
+  .result-card { background: var(--navy); color: var(--white); border-radius: 14px; padding: 28px; }
+  .result-card h3 { color: var(--gold-light); font-size: 16px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 14px; }
+  .result-math { display: flex; justify-content: space-between; color: #cfd9e4; font-size: 15px; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .result-blur { font-size: 38px; font-weight: 700; color: rgba(255,255,255,0.35); margin: 16px 0 4px; letter-spacing: 2px; }
+  .lock-note { color: #cfd9e4; font-size: 14px; margin-bottom: 16px; }
+  .result-big { font-size: 44px; font-weight: 700; color: var(--gold-light); margin: 16px 0 6px; line-height: 1.1; }
+  .result-line { color: #dfe6ee; font-size: 15px; margin-bottom: 10px; }
+  .result-line strong { color: var(--white); }
+  .btn-block { display: block; text-align: center; width: 100%; margin-top: 12px; }
+  .btn-outline { border: 1.5px solid #7f92a6; color: var(--white); }
+  .btn-outline:hover { border-color: var(--gold-light); color: var(--gold-light); }
+  .result-small { font-size: 12.5px; color: #9fb0c2; margin-top: 16px; }
+  .result-small a { color: var(--gold-light); text-decoration: underline; }
+  .calc-disclaimer { font-size: 12px; color: var(--text-muted); margin-top: 14px; line-height: 1.6; }
   .contact-form label.consent { display: flex; gap: 10px; align-items: flex-start; font-size: 12px; line-height: 1.5; color: #b9c5d3; margin: 4px 0 16px; cursor: pointer; }
   .contact-form label.consent input { width: 18px; height: 18px; flex: 0 0 18px; margin: 2px 0 0; padding: 0; accent-color: #c99a3f; }
-  @media (max-width: 860px) { .lead-magnet .lm-cover { order: -1; } .lead-magnet .lm-cover img { max-width: 260px; } }
-  @media (max-width: 560px) { .ty-grid { grid-template-columns: 1fr !important; } }
+  [hidden] { display: none !important; }
+  @media (max-width: 860px) {
+    .calc-layout { grid-template-columns: 1fr; }
+    .calc-side { position: static; }
+  }
+  @media (max-width: 560px) {
+    .calc-card { padding: 20px; }
+    .calc-row { grid-template-columns: 1fr; }
+    .calc-sub { grid-column: 1; }
+    .years.wide { max-width: none; }
+    .result-big { font-size: 38px; }
+  }
 </style>
 </head>
 <body>
@@ -47,115 +90,124 @@
 
 <section class="page-hero">
   <div class="wrap">
-    <div class="breadcrumb">Free Worksheet</div>
+    <div class="breadcrumb">Free Calculator</div>
     <h1>How Much Life Insurance Do I Need?</h1>
-    <p>Find your number in about 10 minutes with our free, plain-English worksheet. No math degree required, and no pressure.</p>
-    <a href="#get-worksheet" class="btn btn-primary" style="margin-top:22px;">Get the Free Worksheet &darr;</a>
+    <p>Type in a few numbers and watch your total add up. It takes about 5 minutes, and nothing is shared until you choose to see your results.</p>
   </div>
 </section>
 
-<section class="lead-magnet">
+<section class="calc-section">
   <div class="wrap">
-    <div>
-      <h2>Most families guess. You don't have to.</h2>
-      <p>If something happened to you, would your family be able to keep the house, pay the bills and stay on track? This 4-page worksheet walks you through it step by step, so you can pick a coverage amount with confidence instead of picking a round number out of the air.</p>
-      <div class="checklist-card">
-        <h3>What's inside</h3>
-        <ul>
-          <li>A fill-in-the-blanks worksheet to add up what your family would need</li>
-          <li>A worked example for a young Houston family</li>
-          <li>How to pick a term length: 10, 20 or 30 years</li>
-          <li>Tips on work coverage, locking in your rate and living benefits</li>
-        </ul>
+    <div class="calc-layout">
+
+      <div class="calc-card">
+        <p class="calc-tip">Round numbers are fine. Leave a line blank if it doesn't apply to you.</p>
+
+        <h2 class="calc-step"><span>1</span> What would your family need?</h2>
+
+        <div class="calc-row">
+          <label for="f_final">Final expenses<small>Funeral costs, final medical bills, legal fees</small></label>
+          <div class="money"><input id="f_final" data-money inputmode="numeric" autocomplete="off" placeholder="0"></div>
+        </div>
+        <div class="calc-row">
+          <label for="f_debts">Debts to pay off<small>Credit cards, car, student and personal loans</small></label>
+          <div class="money"><input id="f_debts" data-money inputmode="numeric" autocomplete="off" placeholder="0"></div>
+        </div>
+        <div class="calc-row">
+          <label for="f_mortgage">Mortgage balance<small>What's left on your home loan (or a few years of rent)</small></label>
+          <div class="money"><input id="f_mortgage" data-money inputmode="numeric" autocomplete="off" placeholder="0"></div>
+        </div>
+        <div class="calc-row calc-row-income">
+          <label for="f_income">Income replacement<small>Yearly income your family relies on &times; years they'd need it</small></label>
+          <div class="income-pair">
+            <div class="money"><input id="f_income" data-money inputmode="numeric" autocomplete="off" placeholder="Yearly income"></div>
+            <span class="times">&times;</span>
+            <div class="years"><input id="f_years" data-int inputmode="numeric" autocomplete="off" placeholder="Years" aria-label="Number of years"></div>
+          </div>
+          <div class="calc-sub" id="incomeLine">= $0</div>
+        </div>
+        <div class="calc-row">
+          <label for="f_education">Children's education<small>College or trade school, all children together</small></label>
+          <div class="money"><input id="f_education" data-money inputmode="numeric" autocomplete="off" placeholder="0"></div>
+        </div>
+        <div class="calc-row">
+          <label for="f_other">Other goals<small>Childcare, a spouse's retirement, support for parents</small></label>
+          <div class="money"><input id="f_other" data-money inputmode="numeric" autocomplete="off" placeholder="0"></div>
+        </div>
+        <div class="calc-total"><span>A. Total needs</span><strong id="totalA">$0</strong></div>
+
+        <h2 class="calc-step"><span>2</span> What do you already have?</h2>
+        <div class="calc-row">
+          <label for="f_existing">Life insurance you already own<small>Including coverage through work</small></label>
+          <div class="money"><input id="f_existing" data-money inputmode="numeric" autocomplete="off" placeholder="0"></div>
+        </div>
+        <div class="calc-row">
+          <label for="f_savings">Savings your family could use<small>Emergency fund and savings, not retirement you'll need</small></label>
+          <div class="money"><input id="f_savings" data-money inputmode="numeric" autocomplete="off" placeholder="0"></div>
+        </div>
+        <div class="calc-total"><span>B. Total you already have</span><strong id="totalB">$0</strong></div>
+
+        <h2 class="calc-step"><span>3</span> How long should coverage last?</h2>
+        <div class="calc-row">
+          <label for="f_mortyears">Years left on your mortgage<small>Leave blank if none</small></label>
+          <div class="years wide"><input id="f_mortyears" data-int inputmode="numeric" autocomplete="off" placeholder="Years"></div>
+        </div>
+        <div class="calc-row">
+          <label for="f_kidage">Age of your youngest child<small>Leave blank if no children</small></label>
+          <div class="years wide"><input id="f_kidage" data-int inputmode="numeric" autocomplete="off" placeholder="Age"></div>
+        </div>
       </div>
-    </div>
-    <div class="lm-cover">
-      <img src="worksheet-cover.jpg" width="560" height="725" alt="Cover of the free worksheet: How Much Life Insurance Do I Need?">
+
+      <aside class="calc-side">
+        <div class="result-card" id="resultCard">
+          <h3>Your estimated coverage need</h3>
+          <div class="result-math"><span>A. Needs</span><span id="sideA">$0</span></div>
+          <div class="result-math"><span>B. Already have</span><span id="sideB">&minus; $0</span></div>
+
+          <div id="locked">
+            <div class="result-blur" aria-hidden="true">$&#9679;&#9679;&#9679;,&#9679;&#9679;&#9679;</div>
+            <p class="lock-note">Enter your name and email to see your number and a suggested term length.</p>
+            <form class="contact-form" id="calcForm">
+              <input type="hidden" name="_subject" value="Life Insurance Calculator Lead">
+              <input type="hidden" name="lead_magnet" value="Life insurance needs calculator">
+              <input type="hidden" name="source" id="sourceField" value="direct">
+              <input type="hidden" name="results" id="resultsField" value="">
+              <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+              <label>First name <span class="required">*</span></label>
+              <input type="text" name="name" placeholder="Your first name" required>
+              <label>Email <span class="required">*</span></label>
+              <input type="email" name="email" placeholder="you@example.com" required>
+              <label>Phone <span class="optional">(optional, for a free 15-minute review)</span></label>
+              <input type="tel" name="phone" id="phoneInput" placeholder="713-231-6442" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" title="Format: 713-231-6442" maxlength="12" inputmode="numeric">
+              <label class="consent">
+                <input type="checkbox" name="consent" value="Yes, agreed to be contacted" required>
+                <span>I agree that Smart Financial Planning LLC may contact me by email, phone or text about life insurance. Agreeing is not a condition of buying anything. Message and data rates may apply. I can opt out at any time.</span>
+              </label>
+              <button type="submit">Show My Results</button>
+            </form>
+            <p class="form-note" id="formNote">Your information stays private. We never sell it.</p>
+          </div>
+
+          <div id="unlocked" hidden>
+            <div class="result-big" id="needBig">$0</div>
+            <p class="result-line" id="needRounded"></p>
+            <p class="result-line" id="termLine"></p>
+            <a class="btn btn-primary btn-block" href="https://app.back9ins.com/apply/SmartFinancialPlan" target="_blank" rel="noopener">Get an Instant Quote &rarr;</a>
+            <a class="btn btn-outline btn-block" href="tel:+17132316442">Call or Text for a Free Review</a>
+            <p class="result-small">Your numbers update as you change them. Prefer pen and paper? <a href="life-insurance-needs-worksheet.pdf" download>Download the printable worksheet</a>.</p>
+          </div>
+        </div>
+        <p class="calc-disclaimer">This calculator gives a general estimate for educational purposes only. It is not financial, tax or legal advice, and it is not an offer of insurance. Your actual needs depend on your situation. Coverage and rates are subject to underwriting and vary by carrier and state.</p>
+      </aside>
+
     </div>
   </div>
-</section>
-
-<section class="contact" id="get-worksheet">
-  <div class="wrap" style="display:flex; justify-content:center;">
-    <div class="contact-form-card" style="max-width:520px; width:100%;">
-      <form class="contact-form" id="worksheetForm">
-        <h3>Get your free worksheet</h3>
-        <p>Enter your details and you'll be able to download it right away.</p>
-        <input type="hidden" name="_subject" value="Life Insurance Worksheet Lead">
-        <input type="hidden" name="lead_magnet" value="How Much Life Insurance Do I Need? worksheet">
-        <input type="hidden" name="source" id="sourceField" value="direct">
-        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-        <label>First name <span class="required">*</span></label>
-        <input type="text" name="name" placeholder="Your first name" required>
-        <label>Email <span class="required">*</span></label>
-        <input type="email" name="email" placeholder="you@example.com" required>
-        <label>Phone <span class="optional">(optional, if you'd like a free 15-minute review)</span></label>
-        <input type="tel" name="phone" id="phoneInput" placeholder="713-231-6442" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" title="Format: 713-231-6442" maxlength="12" inputmode="numeric">
-        <label class="consent">
-          <input type="checkbox" name="consent" value="Yes, agreed to be contacted" required>
-          <span>I agree that Smart Financial Planning LLC may contact me by email, phone or text about life insurance. Agreeing is not a condition of buying anything. Message and data rates may apply. I can opt out at any time.</span>
-        </label>
-        <p class="form-required-note"><span class="required">*</span> Required</p>
-        <button type="submit">Send Me the Worksheet</button>
-      </form>
-      <p class="form-note" id="formNote">Your information stays private. We never sell it.</p>
-    </div>
-  </div>
-  <script>
-    (function () {
-      var form = document.getElementById('worksheetForm');
-      var note = document.getElementById('formNote');
-      var phoneInput = document.getElementById('phoneInput');
-      var sourceField = document.getElementById('sourceField');
-
-      // Record where the visitor came from (e.g. ?utm_source=instagram) so Raj can see which channel works.
-      try {
-        var params = new URLSearchParams(window.location.search);
-        var bits = ['utm_source', 'utm_medium', 'utm_campaign'].map(function (k) { return params.get(k); }).filter(Boolean);
-        if (bits.length) sourceField.value = bits.join(' / ');
-        else if (document.referrer) sourceField.value = 'referrer: ' + document.referrer;
-      } catch (err) {}
-
-      phoneInput.addEventListener('input', function () {
-        var digits = phoneInput.value.replace(/\D/g, '').slice(0, 10);
-        var formatted = digits;
-        if (digits.length > 6) {
-          formatted = digits.slice(0, 3) + '-' + digits.slice(3, 6) + '-' + digits.slice(6);
-        } else if (digits.length > 3) {
-          formatted = digits.slice(0, 3) + '-' + digits.slice(3);
-        }
-        phoneInput.value = formatted;
-      });
-
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        var btn = form.querySelector('button[type="submit"]');
-        btn.disabled = true;
-        btn.textContent = 'Sending...';
-        note.textContent = '';
-        fetch('https://formsubmit.co/ajax/ea917fa2f663a855d8cccf80db20ca9c', {
-          method: 'POST',
-          headers: { 'Accept': 'application/json' },
-          body: new FormData(form)
-        })
-          .then(function (res) { return res.ok ? res.json() : Promise.reject(res); })
-          .then(function () {
-            window.location.href = 'life-insurance-worksheet-thankyou.html';
-          })
-          .catch(function () {
-            btn.disabled = false;
-            btn.textContent = 'Send Me the Worksheet';
-            note.textContent = 'Something went wrong. Please call (713) 231-6442 or email contact@smarterfinancialplan.com and we\'ll send it to you.';
-          });
-      });
-    })();
-  </script>
 </section>
 
 <section>
   <div class="wrap">
-    <h2 class="section-title">Three steps to your number</h2>
-    <p class="section-sub">The worksheet keeps it simple.</p>
+    <h2 class="section-title">How the calculator works</h2>
+    <p class="section-sub">The same simple method many planners use, in three steps.</p>
     <div class="values-grid">
       <div class="value-card">
         <h4>1. Add up what your family would need</h4>
@@ -166,8 +218,8 @@
         <p>Coverage through work and savings your family could use.</p>
       </div>
       <div class="value-card">
-        <h4>3. Pick your term length</h4>
-        <p>Match your coverage to your longest money responsibility, like your mortgage or your youngest child.</p>
+        <h4>3. Match the term to your needs</h4>
+        <p>Coverage should last until your mortgage is paid off and your youngest is on their own.</p>
       </div>
     </div>
   </div>
@@ -180,6 +232,123 @@
     <a href="https://app.back9ins.com/apply/SmartFinancialPlan" target="_blank" rel="noopener" class="btn btn-primary">Get an Instant Term Life Quote &rarr;</a>
   </div>
 </section>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var fmt = function (n) { return '$' + Math.round(n).toLocaleString('en-US'); };
+  var num = function (id) { var v = ($(id).value || '').replace(/[^0-9]/g, ''); return v ? parseInt(v, 10) : 0; };
+  var unlocked = false;
+
+  // Format money fields with commas as people type; whole numbers only in year/age fields.
+  document.querySelectorAll('[data-money]').forEach(function (el) {
+    el.addEventListener('input', function () {
+      var digits = el.value.replace(/[^0-9]/g, '').slice(0, 10);
+      el.value = digits ? parseInt(digits, 10).toLocaleString('en-US') : '';
+      calc();
+    });
+  });
+  document.querySelectorAll('[data-int]').forEach(function (el) {
+    el.addEventListener('input', function () {
+      el.value = el.value.replace(/[^0-9]/g, '').slice(0, 2);
+      calc();
+    });
+  });
+
+  function suggestTerm() {
+    var mort = num('f_mortyears');
+    var kid = $('f_kidage').value === '' ? null : num('f_kidage');
+    var years = Math.max(mort, kid === null ? 0 : Math.max(0, 22 - kid), num('f_years'));
+    if (!years) return null;
+    var options = [10, 15, 20, 25, 30];
+    for (var i = 0; i < options.length; i++) { if (years <= options[i]) return { need: years, term: options[i] }; }
+    return { need: years, term: 30 };
+  }
+
+  var state = {};
+  function calc() {
+    var incomeLine = num('f_income') * num('f_years');
+    var A = num('f_final') + num('f_debts') + num('f_mortgage') + incomeLine + num('f_education') + num('f_other');
+    var B = num('f_existing') + num('f_savings');
+    var need = Math.max(0, A - B);
+    var rounded = need ? Math.ceil(need / 50000) * 50000 : 0;
+    var t = suggestTerm();
+    state = { A: A, B: B, need: need, rounded: rounded, term: t, incomeLine: incomeLine };
+
+    $('incomeLine').textContent = '= ' + fmt(incomeLine);
+    $('totalA').textContent = fmt(A);
+    $('totalB').textContent = fmt(B);
+    $('sideA').textContent = fmt(A);
+    $('sideB').textContent = '− ' + fmt(B);
+    $('needBig').textContent = fmt(need);
+    $('needRounded').innerHTML = need
+      ? 'Many people round up: about <strong>' + fmt(rounded) + '</strong> of coverage.'
+      : 'Add your numbers on the left to see your estimate.';
+    $('termLine').innerHTML = t
+      ? 'Suggested term: <strong>' + t.term + ' years</strong> (covers about ' + t.need + ' years of needs).'
+      : 'Add your mortgage years or youngest child\'s age to see a suggested term length.';
+  }
+
+  function summary() {
+    var s = state;
+    var lines = [
+      'Final expenses: ' + fmt(num('f_final')),
+      'Debts: ' + fmt(num('f_debts')),
+      'Mortgage balance: ' + fmt(num('f_mortgage')),
+      'Income replacement: ' + fmt(num('f_income')) + ' x ' + num('f_years') + ' years = ' + fmt(s.incomeLine),
+      'Education: ' + fmt(num('f_education')),
+      'Other goals: ' + fmt(num('f_other')),
+      'A. Total needs: ' + fmt(s.A),
+      'Existing life insurance: ' + fmt(num('f_existing')),
+      'Savings: ' + fmt(num('f_savings')),
+      'B. Total have: ' + fmt(s.B),
+      'Estimated need (A - B): ' + fmt(s.need) + ' (rounded: ' + fmt(s.rounded) + ')',
+      'Years left on mortgage: ' + ($('f_mortyears').value || 'n/a') + ', youngest child age: ' + ($('f_kidage').value || 'n/a'),
+      'Suggested term: ' + (s.term ? s.term.term + ' years' : 'not enough info')
+    ];
+    return lines.join('\n');
+  }
+
+  // Where the visitor came from (?utm_source=instagram etc.)
+  try {
+    var params = new URLSearchParams(window.location.search);
+    var bits = ['utm_source', 'utm_medium', 'utm_campaign'].map(function (k) { return params.get(k); }).filter(Boolean);
+    if (bits.length) $('sourceField').value = bits.join(' / ');
+    else if (document.referrer) $('sourceField').value = 'referrer: ' + document.referrer;
+  } catch (err) {}
+
+  var phone = $('phoneInput');
+  phone.addEventListener('input', function () {
+    var d = phone.value.replace(/\D/g, '').slice(0, 10);
+    phone.value = d.length > 6 ? d.slice(0, 3) + '-' + d.slice(3, 6) + '-' + d.slice(6) : d.length > 3 ? d.slice(0, 3) + '-' + d.slice(3) : d;
+  });
+
+  function unlock() {
+    unlocked = true;
+    $('locked').hidden = true;
+    $('unlocked').hidden = false;
+  }
+
+  $('calcForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var form = e.target, btn = form.querySelector('button[type="submit"]'), note = $('formNote');
+    calc();
+    $('resultsField').value = summary();
+    btn.disabled = true; btn.textContent = 'One moment...'; note.textContent = '';
+    fetch('https://formsubmit.co/ajax/ea917fa2f663a855d8cccf80db20ca9c', {
+      method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(form)
+    })
+      .then(function (res) { return res.ok ? res.json() : Promise.reject(res); })
+      .catch(function () { /* still show their results even if the lead email fails */ })
+      .then(function () {
+        unlock();
+        if (window.matchMedia('(max-width: 860px)').matches) $('resultCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+  });
+
+  calc();
+})();
+</script>
 
 <footer>
   <div class="wrap">
